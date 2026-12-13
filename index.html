@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Growth Academy — 300 Modules & Bot YouTube</title>
+  <style>
+    :root {
+      --bg: #0b0d14;
+      --card: #141824;
+      --card-2: #1c2233;
+      --text: #f3f5fa;
+      --muted: #9aa3b8;
+      --accent: #ff2e54;
+      --accent-2: #7c5cff;
+      --ok: #22c55e;
+      --bad: #ef4444;
+      --border: rgba(255,255,255,0.09);
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #1a1530, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    h1, h2, h3 { margin-top: 0; line-height: 1.35; }
+    .rules-list {
+      max-height: 360px;
+      overflow-y: auto;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin: 16px 0;
+      line-height: 1.5;
+    }
+    .rules-list li { margin-bottom: 8px; }
+    button {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 18px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+    button:hover:not(:disabled) { transform: translateY(-1px); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.secondary { background: var(--card-2); border: 1px solid var(--border); }
+    button.mini { padding: 7px 12px; font-size: 12px; border-radius: 8px; }
+    input, select {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      margin-top: 6px;
+      margin-bottom: 14px;
+      font-size: 15px;
+    }
+    .grid-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .badge {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .module-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .lesson-box, .q-box, .bot-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 12px;
+    }
+    .lesson-card {
+      background: var(--card);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin: 8px 0;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .opt.ok { border-color: var(--ok); background: rgba(34,197,94,0.15); }
+    .opt.bad { border-color: var(--bad); background: rgba(239,68,68,0.15); }
+    .ban-box {
+      border: 2px solid var(--bad);
+      background: rgba(239,68,68,0.1);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: center;
+    }
+    .hidden { display: none; }
+    .progress {
+      height: 8px;
+      background: var(--card-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0;
+    }
+    .progress > div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.25s ease;
+    }
+    .step-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--muted);
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+    .chat-log {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 450px;
+      overflow-y: auto;
+      padding: 14px;
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .msg {
+      padding: 14px 16px;
+      border-radius: 12px;
+      line-height: 1.55;
+      max-width: 92%;
+      white-space: pre-line;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: rgba(124, 92, 255, 0.22);
+      border: 1px solid rgba(124, 92, 255, 0.45);
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .msg a { color: #93c5fd; font-weight: 600; display: inline-block; margin-top: 4px; }
+    .msg-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .bot-form {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .bot-form input { margin: 0; flex: 1; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ÉCRAN BANNI -->
+  <div id="banScreen" class="panel ban-box hidden">
+    <h2>ACCÈS REFUSÉ — BANNI</h2>
+    <p>L'accès à l'académie est définitivement bloqué sur cet appareil.</p>
+    <p id="banReason" style="color: var(--muted);"></p>
+  </div>
+
+  <!-- ÉTAPE 1 : 18 RÈGLES -->
+  <div id="rulesScreen" class="panel">
+    <h1>Règlement de l'Académie (18 Règles)</h1>
+    <p style="color: var(--muted);">Lis attentivement les 18 règles ci-dessous avant de continuer.</p>
+    <ol id="rulesList" class="rules-list"></ol>
+    <label style="display:flex; gap:10px; align-items:center; margin-bottom:16px; cursor:pointer;">
+      <input type="checkbox" id="acceptRulesCheck" style="width:auto; margin:0;" />
+      <span>Je certifie avoir lu et accepté l'intégralité des 18 règles.</span>
+    </label>
+    <button id="btnUnderstandRules" disabled>J'ai compris les règles</button>
+  </div>
+
+  <!-- ÉTAPE 2 : PSEUDO & ÂGE -->
+  <div id="authScreen" class="panel hidden">
+    <h2>Inscription à l'Académie</h2>
+    <p style="color: var(--muted);">Entre ton pseudo et ton âge pour accéder aux 300 modules.</p>
+    <label>Pseudo
+      <input type="text" id="pseudoInput" placeholder="Ex : CreatorPro99" maxlength="30" />
+    </label>
+    <label>Âge
+      <input type="number" id="ageInput" placeholder="Entre ton âge" min="1" max="120" />
+    </label>
+    <button id="btnStartAcademy">Entrer dans l'académie</button>
+  </div>
+
+  <!-- ÉTAPE 3 : ACADÉMIE (LEÇON -> 10 QUESTIONS -> BOT YOUTUBE) -->
+  <div id="academyScreen" class="panel hidden">
+    <div class="grid-top">
+      <div>
+        <h2 id="academyTitle" style="margin-bottom:4px;">Module 1 / 300</h2>
+        <div id="moduleTheme" style="color: var(--muted); font-size:14px;"></div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="badge" id="userBadge"></span>
+        <span class="badge" id="scoreBadge">Score : 0 / 10</span>
+      </div>
+    </div>
+
+    <div class="module-bar">
+      <button class="secondary" id="prevModuleBtn">Module précédent</button>
+      <select id="moduleSelect" style="width:auto; margin:0; min-width:250px;"></select>
+      <button class="secondary" id="nextModuleBtn">Module suivant</button>
+    </div>
+
+    <div class="step-tabs">
+      <button type="button" class="tab-btn active" id="tabLesson">1. Leçon</button>
+      <button type="button" class="tab-btn" id="tabExercise">2. Exercice (10 questions)</button>
+      <button type="button" class="tab-btn" id="tabBot">3. Bot YouTube</button>
+    </div>
+
+    <!-- VUE LEÇON -->
+    <div id="lessonView" class="lesson-box">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h3 id="lessonHeading" style="margin:0;">Leçon 1</h3>
+        <button class="secondary" id="speakLessonBtn" type="button">Écouter la leçon</button>
+      </div>
+      <div id="lessonBody" class="lesson-card"></div>
+      <div style="margin-top:18px; display:flex; justify-content:flex-end;">
+        <button id="goToExerciseBtn">J'ai compris la leçon ➔ Passer aux 10 questions</button>
+      </div>
+    </div>
+
+    <!-- VUE EXERCICE (10 QUESTIONS) -->
+    <div id="exerciseView" class="hidden">
+      <div class="progress"><div id="progressBar" style="width:0%;"></div></div>
+      <div id="quizContainer"></div>
+
+      <div style="margin-top:18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <button class="secondary" id="backToLessonBtn">Revoir la leçon</button>
+        <span id="qCounter" style="color: var(--muted);"></span>
+        <div style="display:flex; gap:10px;">
+          <button class="secondary" id="prevQBtn">Question précédente</button>
+          <button id="nextQBtn">Question suivante</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- VUE BOT YOUTUBE (FICHES + TUTOS VIDÉO + RECHERCHE VIDÉO AVANT DISCORD) -->
+    <div id="botView" class="bot-box hidden">
+      <h3 style="margin-bottom:6px;">Bot Spécialisé YouTube & Tutos</h3>
+      <p style="color: var(--muted); margin-top:0; font-size:14px;">
+        Demande une explication ou un tuto vidéo (OBS, fond vert / arrière-plan, Shorts, percer sur YouTube...). Si le bot n'a pas la fiche directe, il cherche d'abord dans les vidéos YouTube enregistrées avant de proposer le Discord ! 🎬🔥
+      </p>
+
+      <div id="botLog" class="chat-log"></div>
+
+      <form id="botForm" class="bot-form">
+        <input type="text" id="botInput" placeholder="Ex : tuto obs, fond vert obs, percer youtube shorts, accroche..." autocomplete="off" />
+        <button type="submit">Envoyer</button>
+      </form>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(() => {
+  const BAN_KEY = "yt_academy_banned_v8";
+  const STATE_KEY = "yt_academy_state_v8";
+  const DISCORD_INVITE_URL = "https://discord.gg/TON_LIEN_DISCORD";
+  const MIN_BOT_CHARS = 150;
+
+  const RULES_18 = [
+    "L'âge minimum requis pour accéder à cette académie est de 18 ans.",
+    "Toute fausse déclaration d'âge entraîne un bannissement immédiat et définitif.",
+    "Chaque module commence par une leçon dédiée suivie de 10 questions pour vérifier la compréhension.",
+    "Lis d'abord la leçon complète du module avant de lancer la série de 10 questions.",
+    "Le copier-coller massif de titres ou descriptions sans adaptation nuit à la rétention.",
+    "La satisfaction réelle du spectateur prime toujours sur les promesses mensongères.",
+    "Les 3 premières secondes d'une vidéo doivent confirmer immédiatement le sujet annoncé.",
+    "La régularité durable vaut mieux qu'un rythme impossible à tenir sur trois semaines.",
+    "L'analyse des courbes de rétention doit guider les coupes de montage dès la vidéo suivante.",
+    "Une miniature efficace doit rester lisible en très petit format sur mobile.",
+    "Le titre et la miniature travaillent en duo : ils se complètent sans se répéter mot pour mot.",
+    "Les Shorts et les vidéos longues ont des mécaniques de découverte distinctes à respecter.",
+    "La clarté audio (voix propre, niveaux équilibrés) retient plus longtemps qu'un effet visuel excessif.",
+    "L'expérimentation contrôlée (un changement majeur à la fois) permet d'identifier ce qui fonctionne.",
+    "Le respect des règles communautaires et des droits d'auteur protège la chaîne sur le long terme.",
+    "La communauté se construit en répondant aux vrais besoins et questions de l'audience cible.",
+    "Les statistiques passées expliquent l'historique, mais l'idée et l'exécution créent la prochaine vidéo.",
+    "En validant ces règles, l'utilisateur accepte le cadre de formation et les conditions d'accès."
+  ];
+
+  const YOUTUBE_VIDEOS = [
+    {
+      keywords: ["obs", "debutant", "configurer obs", "stream", "enregistrer obs", "tuto obs"],
+      title: "Comment utiliser OBS Studio - Tutoriel complet pour débutants (2025)",
+      channel: "RTBF iXPé",
+      url: "http://www.youtube.com/watch?v=9EhRcdeabww",
+      summary: "🎬📺 Tuto vidéo complet sur OBS Studio pour débutants : paramètres vidéo, stream, encodage, audio, scènes et sources ! 🔥🚀 Regarde ce tutoriel pour bien configurer ton logiciel avant de lancer tes vidéos ou tes lives :"
+    },
+    {
+      keywords: ["obs", "guide debutants", "reglages obs", "meilleurs reglages"],
+      title: "Comment Utiliser OBS Studio - Guide Débutants",
+      channel: "Zero Absolu Gaming",
+      url: "http://www.youtube.com/watch?v=X7wIooVmMkI",
+      summary: "🎥⚙️ Guide pas à pas sur OBS Studio (scènes, sources, micro, webcam, stream et enregistrement) ! 💡🔥 Voici un lien vidéo utile pour maîtriser la base d'OBS :"
+    },
+    {
+      keywords: ["fond vert", "arriere plan", "arrière plan", "sans fond vert", "webcam obs", "incrustation"],
+      title: "Comment supprimer l’arrière-plan de la webcam dans OBS sans écran vert ou chroma key - Guide complet",
+      channel: "Waylohr",
+      url: "http://www.youtube.com/watch?v=lpv8KkumxXM",
+      summary: "🎭✨ Tuto vidéo sur la suppression d'arrière-plan de webcam dans OBS Studio ! 🖥️🔥 Si tu veux détouer ta caméra ou gérer ton fond dans OBS, jette un œil à cette vidéo :"
+    },
+    {
+      keywords: ["fond vert", "chroma key", "ecran vert", "écran vert"],
+      title: "Utiliser un Fond Vert sur OBS - Tutoriel et Conseils",
+      channel: "Zero Absolu Gaming",
+      url: "http://www.youtube.com/watch?v=XlLOr1UdizE",
+      summary: "🟢🎬 Tuto vidéo dédié à l'utilisation d'un fond vert et aux réglages d'incrustation sur OBS Studio ! 💡🚀 Voici la vidéo correspondante :"
+    },
+    {
+      keywords: ["percer", "short", "shorts", "decoller", "décoller", "algorithme youtube"],
+      title: "La meilleure façon de publier des Shorts YouTube (Décolle VITE en 2026) !",
+      channel: "Stratégie Vidéo",
+      url: "http://www.youtube.com/watch?v=yEQnHTr1hW0",
+      summary: "⚡📈 Tuto vidéo sur la publication des Shorts YouTube et les réglages pour faire décoller tes vidéos courtes ! 🚀🔥 Voici une vidéo à consulter :"
+    },
+    {
+      keywords: ["apres avoir poste", "après avoir posté", "booster", "vues", "ctr", "retention", "rétention"],
+      title: "8 Choses à ne JAMAIS Faire Après Avoir Posté Une Vidéo YouTube",
+      channel: "Amaury",
+      url: "http://www.youtube.com/watch?v=3FUmSYAb84g",
+      summary: "📊🎯 Tuto vidéo sur les erreurs à éviter après la mise en ligne pour protéger ton CTR, ta rétention et tes vues ! 🔥🚀 Voici le lien de la vidéo :"
+    }
+  ];
+
+  const GENERATION_BLOCK_KEYWORDS = [
+    "genere mon titre", "génère mon titre", "generer mon titre", "générer mon titre",
+    "genere ma description", "génère ma description", "generer ma description", "générer ma description",
+    "genere ma miniature", "génère ma miniature", "generer ma miniature", "générer ma miniature",
+    "genere une miniature", "génère une miniature", "generer une miniature", "générer une miniature",
+    "genere un titre", "génère un titre", "generer un titre", "générer un titre",
+    "genere une description", "génère une description", "generer une description", "générer une description",
+    "fais moi un titre", "fais-moi un titre", "fais moi une description", "fais-moi une description",
+    "fais moi une miniature", "fais-moi une miniature", "creer une miniature", "créer une miniature"
+  ];
+
+  const GENERATION_REFUSAL_TEXT =
+    "🚫🎥 Je ne peux pas générer d'images, de titres ou de descriptions directement à ta place ! ❌✨\n\n" +
+    "💡🔥 Par contre, je peux t'aider à concevoir, structurer et optimiser tout ça toi-même avec de bonnes méthodes YouTube : 🎯📈\n" +
+    "• Pour un titre : mise sur un angle clair, une curiosité concrète et une promesse tenue dans la vidéo 🚀👀.\n" +
+    "• Pour une miniature : garde un point focal net, un fort contraste et très peu de texte lisible sur téléphone 📱🎨.\n" +
+    "• Pour une description : résume le sujet dès les premières lignes et organise les infos utiles proprement 📝✅.";
+
+  const BOT_KNOWLEDGE = [
+    {
+      keywords: ["accroche", "3 secondes", "debut", "début", "intro"],
+      answer: "🎬⚡ Accroche des 3 premières secondes : confirme immédiatement le sujet et l'enjeu de ta vidéo dès le départ ! 🎯🔥 Évite les génériques interminables ou les longues salutations qui font fuir les spectateurs avant même l'action. Montre vite la promesse en action pour garder l'attention dès les premières secondes 🚀👀."
+    },
+    {
+      keywords: ["miniature", "mobile", "telephone", "téléphone", "contraste"],
+      answer: "📱🎨 Miniature lisible sur mobile : sur téléphone, l'image est petite, alors garde 2 à 4 mots maximum ou aucun texte inutile ! ✨🔍 Mets un sujet principal bien découpé, un fort contraste avec l'arrière-plan et un point focal clair pour que le regard accroche immédiatement dans le fil d'accueil 🔥🎯."
+    },
+    {
+      keywords: ["titre", "duo", "promesse"],
+      answer: "🏷️🤝 Duo Titre & Miniature : ne répète jamais mot pour mot la même phrase sur la miniature et dans le titre ! 💡🎯 Fais-les travailler ensemble : la miniature crée l'intrigue visuelle et le titre précise l'enjeu ou la situation pour donner envie de cliquer tout en restant fidèle à la vidéo 🚀✨."
+    },
+    {
+      keywords: ["retention", "rétention", "courbe", "milieu", "chute"],
+      answer: "📉📈 Rétention & rythme : coupe les temps morts, les hésitations et les répétitions inutiles au montage ! ✂️🔥 Au milieu de la vidéo, relance l'intérêt avec une nouvelle étape, un exemple concret ou un rebondissement clair afin d'éviter que les spectateurs décrochent avant la fin 🎯🚀."
+    },
+    {
+      keywords: ["short", "shorts", "vertical"],
+      answer: "⚡📱 Format Shorts : démarre direct sur l'action ou l'enjeu dès les 2 premières secondes ! 🔥🎬 Sur un format court, le défilement est instantané : évite les introductions lentes et montre tout de suite ce qui rend le Short intéressant ou surprenant 🚀👀."
+    },
+    {
+      keywords: ["audio", "son", "micro", "voix", "musique"],
+      answer: "🎙️🔊 Qualité audio & voix : une voix nette, claire et bien équilibrée compte énormément pour garder le public ! 🎧✨ Garde la musique de fond discrète pour qu'elle n'écrase jamais tes paroles, et vérifie toujours le rendu sonore avant de publier pour éviter la fatigue d'écoute 🔥✅."
+    },
+    {
+      keywords: ["ctr", "clic", "clics", "taux de clic"],
+      answer: "👆📊 Comprendre le CTR : si ton taux de clics (CTR) est bas, travaille en priorité l'angle visuel de la miniature et la clarté du titre ! 🎨🏷️ Si le CTR est bon mais que les gens partent vite, améliore l'accroche du début et le rythme de montage pour mieux tenir la promesse 🎯🚀."
+    },
+    {
+      keywords: ["idees", "idées", "sujet", "commentaires", "abonnes", "abonnés"],
+      answer: "💡💬 Idées de vidéos & fidélisation : observe les questions qui reviennent dans tes commentaires pour créer des vidéos utiles et ciblées ! 🎯🔥 Garde aussi une ligne cohérente sur ta chaîne pour que les nouveaux visiteurs aient envie de s'abonner et de revenir voir tes prochains contenus 📈🚀."
+    }
+  ];
+
+  function ensureMinLength(text) {
+    let out = text.trim();
+    const pad = " 💡🎬 N'hésite pas à tester ces conseils sur tes prochaines vidéos et à analyser les retours de ton audience ! 🔥📈";
+    while (out.length < MIN_BOT_CHARS) {
+      out += pad;
+    }
+    return out;
+  }
+
+  const MODULES_COUNT = 300;
+  const QUESTIONS_PER_MODULE = 10;
+
+  const TOPICS = [
+    {
+      name: "L'accroche des 3 premières secondes",
+      explanation: "Quand un spectateur clique sur ta vidéo, il a déjà une attente précise créée par le titre et la miniature. Dans les 3 premières secondes, tu dois confirmer immédiatement le sujet, montrer l'enjeu ou lancer l'action sans perdre du temps avec un générique long ou une salutation interminable.",
+      questions: [
+        { q: "Que doit faire l'accroche des 3 premières secondes ?", options: ["Confirmer tout de suite l'enjeu ou le sujet promis", "Lancer un générique de 10 secondes", "Saluer chaque abonné par son prénom", "Montrer les crédits de fin"], correct: 0 },
+        { q: "Pourquoi éviter une longue intro avant l'action ?", options: ["Le spectateur quitte vite s'il n'a pas sa réponse ou son action", "YouTube interdit les intros de plus de 5 secondes", "Cela réduit la qualité de l'image", "Cela bloque les commentaires"], correct: 0 },
+        { q: "Si le titre promet un test ou un défi précis, comment commencer ?", options: ["En entrant directement dans le vif du test ou de la situation", "En parlant d'un autre sujet sans rapport", "En demandant 30 secondes de pause", "En lisant la description à voix haute"], correct: 0 },
+        { q: "Quel est l'effet d'une ouverture floue qui ne dit pas de quoi parle la vidéo ?", options: ["Les spectateurs décrochent dès les premières secondes", "Le taux de clic double automatiquement", "La vidéo passe en tendance", "Les sous-titres deviennent obligatoires"], correct: 0 },
+        { q: "Sur un début de vidéo, quel élément aide à retenir l'attention ?", options: ["Une phrase courte et directe liée au problème ou à l'action", "Une longue explication des règles générales", "Un écran noir de 3 secondes", "Une demande d'abonnement immédiate"], correct: 0 },
+        { q: "Quand un spectateur arrive, que vérifie-t-il en premier ?", options: ["S'il est au bon endroit par rapport à ce qu'il a cliqué", "La couleur de la barre de lecture", "Le nombre de chapitres à la fin", "La date de création du compte"], correct: 0 },
+        { q: "Quel réflexe éviter au tout début d'une vidéo ?", options: ["Dire 'Attendez avant de commencer, je vais tout expliquer'", "Montrer un extrait fort ou une situation claire", "Aller droit au but", "Installer une tension concrète"], correct: 0 },
+        { q: "Pourquoi l'accroche influence-t-elle le reste de la vidéo ?", options: ["Un bon départ donne envie de rester sur la suite", "Elle remplace le besoin d'avoir une miniature", "Elle supprime les coupures de montage", "Elle force l'affichage sur l'accueil"], correct: 0 },
+        { q: "Si tu démarres sur une action ou un résultat visible, que gagnes-tu ?", options: ["Une compréhension immédiate de l'intérêt de la vidéo", "Plus d'espace disque", "Un temps de chargement plus long", "Moins de contrôle sur le montage"], correct: 0 },
+        { q: "Quelle est la règle simple des 3 premières secondes ?", options: ["Prouver vite que la promesse du clic est réelle", "Tout raconter d'un coup en 3 secondes", "Attendre la 2e minute pour parler", "Mettre le maximum de texte à l'écran"], correct: 0 }
+      ]
+    },
+    {
+      name: "La miniature lisible sur mobile",
+      explanation: "La majorité du trafic YouTube se fait sur smartphone, où la miniature apparaît en petit format. Pour être efficace, elle doit contenir très peu de texte (2 à 4 mots maximum ou aucun texte inutile), avoir un sujet central bien découpé et un fort contraste avec l'arrière-plan.",
+      questions: [
+        { q: "Pourquoi limiter le texte sur une miniature ?", options: ["Sur mobile, trop de petits mots deviennent illisibles", "YouTube coupe automatiquement les mots longs", "Le texte empêche de mettre une image", "Les lettres font ralentir la vidéo"], correct: 0 },
+        { q: "Quel contraste aide une miniature à ressortir dans un fil d'accueil ?", options: ["Un écart net de luminosité ou de couleur entre le sujet et le fond", "Des couleurs proches et ternes partout", "Un fond gris identique au texte", "Aucun contour ni séparation"], correct: 0 },
+        { q: "Quel est le défaut d'une miniature trop chargée ?", options: ["L'œil ne sait pas où regarder en un coup d'œil", "Elle se charge trop vite sur PC", "Elle devient interactive", "Elle cache le bouton lecture"], correct: 0 },
+        { q: "Comment vérifier si ta miniature est compréhensible ?", options: ["La regarder en petit format comme sur un téléphone", "Zoomer à 400 % sur un seul pixel", "Fermer les yeux pendant le chargement", "La regarder uniquement en plein écran"], correct: 0 },
+        { q: "Quel rôle joue un point focal clair sur la miniature ?", options: ["Il attire immédiatement le regard vers l'élément principal", "Il remplace le titre complet", "Il sert à cacher les bords de l'image", "Il ralentit le défilement de l'utilisateur"], correct: 0 },
+        { q: "Que faut-il éviter d'ajouter sur une miniature ?", options: ["Des détails minuscules et des phrases complètes", "Un sujet bien mis en valeur", "Une composition simple", "Un contraste lisible"], correct: 0 },
+        { q: "Si le fond de ta miniature est très lumineux, quel sujet ressort mieux ?", options: ["Un sujet bien contrasté et clairement découpé", "Un sujet transparent", "Un texte gris clair sans contour", "Une image floue sur toute la surface"], correct: 0 },
+        { q: "À quoi sert de garder une composition épurée ?", options: ["À rendre le message visuel compréhensible en une seconde", "À augmenter la durée de la vidéo", "À réduire le nombre d'abonnés", "À remplacer le montage audio"], correct: 0 },
+        { q: "Quel est l'objectif principal d'une miniature ?", options: ["Donner envie de cliquer avec une image claire et lisible", "Résumer toute la vidéo en 500 mots", "Afficher les statistiques de la chaîne", "Remplacer la description"], correct: 0 },
+        { q: "Que se passe-t-il si la miniature est confuse ?", options: ["Le spectateur passe à la vidéo suivante sans cliquer", "La rétention passe à 100 %", "La vidéo est publiée en privé", "Les commentaires sont désactivés"], correct: 0 }
+      ]
+    },
+    {
+      name: "Le duo titre et miniature",
+      explanation: "Le titre et la miniature fonctionnent ensemble comme un seul ensemble d'accroche. Si la miniature répète exactement les mots du titre, tu perds de la place et de l'intérêt. L'idéal est que l'image montre la scène ou l'émotion et que le titre apporte l'information ou la question qui donne envie de cliquer.",
+      questions: [
+        { q: "Comment associer au mieux le titre et la miniature ?", options: ["Faire en sorte qu'ils se complètent sans se répéter mot pour mot", "Écrire la même phrase exacte aux deux endroits", "Mettre deux sujets totalement différents", "Laisser le titre vide"], correct: 0 },
+        { q: "Pourquoi éviter de copier le titre exact sur la miniature ?", options: ["Cela fait doublon au lieu d'ajouter un angle complémentaire", "Cela empêche la vidéo d'être indexée", "Cela supprime la miniature sur mobile", "Cela réduit le volume audio"], correct: 0 },
+        { q: "Comment la miniature et le titre créent-ils de la curiosité ?", options: ["En posant une situation claire et une question ou un enjeu", "En utilisant des phrases floues sans sens", "En cachant le sujet principal", "En répétant le mot ' vidéo ' dix fois"], correct: 0 },
+        { q: "Si la miniature montre un résultat surprenant, que peut apporter le titre ?", options: ["Le contexte ou le défi qui explique comment c'est arrivé", "Une liste de mots-clés sans verbe", "Le nom du logiciel de montage", "Rien du tout"], correct: 0 },
+        { q: "Quel est le risque si le titre et la miniature racontent deux histoires contradictoires ?", options: ["Le spectateur ne comprend pas le vrai sujet et hésite à cliquer", "La vidéo devient virale à coup sûr", "Le temps de visionnage augmente", "L'audio se synchronise mieux"], correct: 0 },
+        { q: "Pourquoi penser le duo titre + miniature ensemble ?", options: ["Parce que le spectateur regarde les deux avant de cliquer", "Parce que YouTube fusionne les deux fichiers", "Pour gagner de la place sur le disque", "Pour éviter d'écrire une intro"], correct: 0 },
+        { q: "Quel titre fonctionne mieux avec une miniature déjà très expressive ?", options: ["Un titre court qui précise l'enjeu ou la situation", "Un paragraphe de trois phrases", "Un titre sans aucun lien avec l'image", "Un titre composé uniquement de symboles"], correct: 0 },
+        { q: "Que faire si ta miniature est très simple ?", options: ["Utiliser le titre pour apporter l'angle ou la promesse précise", "Ajouter 20 émojis au hasard", "Supprimer la fin de la vidéo", "Bloquer l'accès sur mobile"], correct: 0 },
+        { q: "Quel est le défaut d'un duo titre/miniature trompeur ?", options: ["Il déçoit le spectateur une fois la vidéo lancée", "Il améliore la rétention finale", "Il rend le micro plus clair", "Il augmente la fidélité"], correct: 0 },
+        { q: "Quelle est la bonne logique avant de cliquer sur publier ?", options: ["Vérifier que titre et miniature forment un message cohérent", "Ignorer le titre et ne garder que l'image", "Changer le titre toutes les 5 minutes", "Mettre un titre générique identique partout"], correct: 0 }
+      ]
+    },
+    {
+      name: "Le rythme et la coupe des temps morts",
+      explanation: "Une vidéo garde l'attention quand chaque plan ou phrase fait avancer l'idée ou le divertissement. Enlever les hésitations, les longs silences inutiles et les répétitions rend le montage plus vivant sans avoir besoin d'effets excessifs.",
+      questions: [
+        { q: "Quel élément améliore nettement le rythme d'une vidéo au montage ?", options: ["Couper les hésitations, silences vides et répétitions inutiles", "Ajouter un effet sonore sur chaque mot", "Garder toutes les pauses de réflexion", "Allonger chaque plan de 10 secondes"], correct: 0 },
+        { q: "Pourquoi supprimer les temps morts ?", options: ["Pour garder le spectateur engagé sans moments d'ennui", "Pour réduire la résolution de l'écran", "Pour désactiver le son de la vidéo", "Pour empêcher le défilement"], correct: 0 },
+        { q: "Faut-il couper une phrase qui n'apporte ni information ni émotion ?", options: ["Oui, si elle ralentit la vidéo sans valeur ajoutée", "Non, il faut toujours tout garder", "Seulement si la vidéo dure plus d'une heure", "Uniquement sur les Shorts"], correct: 0 },
+        { q: "Quel est l'intérêt d'un rythme fluide ?", options: ["Il aide le spectateur à rester attentif jusqu'au bout", "Il supprime le besoin d'avoir une idée", "Il remplace la qualité du micro", "Il empêche les commentaires"], correct: 0 },
+        { q: "Que se passe-t-il quand une vidéo répète deux fois la même explication ?", options: ["L'intérêt baisse et certains spectateurs avancent ou quittent", "La rétention monte automatiquement", "La vidéo devient plus courte", "Le titre change seul"], correct: 0 },
+        { q: "Comment garder un montage naturel tout en coupant les blancs ?", options: ["Couper les silences inutiles tout en gardant le souffle de la phrase", "Couper au milieu d'un mot important", "Accélérer tout à vitesse extrême", "Supprimer la conclusion"], correct: 0 },
+        { q: "Un bon rythme repose-t-il uniquement sur des flashs visuels ?", options: ["Non, surtout sur l'enchaînement clair des idées et des moments", "Oui, il faut un flash toutes les demi-secondes", "Uniquement sur le volume de la musique", "Seulement sur le fond d'écran"], correct: 0 },
+        { q: "À quel moment vérifier les coupes d'une vidéo ?", options: ["Pendant le montage en relisant les passages un peu lents", "Après avoir supprimé le fichier source", "Jamais, il faut poster brut", "Uniquement sur la miniature"], correct: 0 },
+        { q: "Quel est l'avantage de retirer les hésitations à l'oral ?", options: ["Le message paraît plus clair et plus dynamique", "La voix devient robotique", "La vidéo perd son titre", "Les vues sont masquées"], correct: 0 },
+        { q: "Que faire face à un passage mou au milieu de ta vidéo ?", options: ["Le raccourcir ou le dynamiser pour éviter une chute d'attention", "Le laisser tel quel par habitude", "Mettre un écran noir", "Couper le générique"], correct: 0 }
+      ]
+    },
+    {
+      name: "La clarté audio et l'équilibre du son",
+      explanation: "Un spectateur peut accepter une image simple, mais il quitte rapidement si la voix est difficile à comprendre, trop basse, saturée ou couverte par une musique trop forte. Une voix nette et bien équilibrée reste la base d'une vidéo agréable à suivre.",
+      questions: [
+        { q: "Quel problème audio fait quitter une vidéo très rapidement ?", options: ["Une voix trop basse, étouffée ou couverte par la musique", "Une voix claire et régulière", "Un volume équilibré", "Une musique discrète en fond"], correct: 0 },
+        { q: "Quelle place doit avoir la musique de fond par rapport à ta voix ?", options: ["Rester discrète pour ne jamais couvrir ce que tu dis", "Être plus forte que la voix", "Tourner à fond du début à la fin", "Remplacer complètement la parole"], correct: 0 },
+        { q: "Pourquoi soigner la clarté de la voix ?", options: ["Pour que le spectateur comprenne sans forcer l'oreille", "Pour augmenter la taille du fichier image", "Pour modifier la couleur du fond", "Pour bloquer les publicités"], correct: 0 },
+        { q: "Quel réflexe adopter avant de publier une vidéo ?", options: ["Écouter le son avec un casque ou des enceintes pour vérifier l'équilibre", "Publier sans jamais écouter le rendu final", "Mettre tous les curseurs au maximum", "Couper le son pendant le montage"], correct: 0 },
+        { q: "Que provoque une saturation audio sur la voix ?", options: ["Un son qui accroche désagréablement l'oreille", "Une meilleure netteté de l'image", "Un gain automatique d'abonnés", "Une réduction de la durée"], correct: 0 },
+        { q: "Pourquoi l'audio compte-t-il autant que l'image ?", options: ["Parce qu'un son mauvais fatigue vite le spectateur", "Parce que la vidéo n'a pas d'image", "Parce que le son remplace le titre", "Parce que l'audio est toujours caché"], correct: 0 },
+        { q: "Quel réglage évite que la musique écrase les explications ?", options: ["Baisser le niveau de la musique sous celui de la voix", "Monter la musique à chaque phrase", "Supprimer la voix", "Doubler la musique"], correct: 0 },
+        { q: "Si ta voix est peu audible sur téléphone, quel est le risque ?", options: ["Que les spectateurs passent à une autre vidéo", "Que la miniature devienne plus grande", "Que le titre soit traduit seul", "Que les vues soient doublées"], correct: 0 },
+        { q: "Quelle est la priorité numéro un sur le son ?", options: ["L'intelligibilité et la propreté de la voix", "Ajouter le plus d'effets possible", "Garder le bruit de fond fort", "Couper toutes les fréquences"], correct: 0 },
+        { q: "Comment vérifier qu'un changement de scène ne fait pas exploser le volume ?", options: ["Comparer les niveaux sonores entre les différents plans", "Ignorer les variations de volume", "Monter le son à chaque coupe", "Fermer le mélangeur audio"], correct: 0 }
+      ]
+    }
+  ];
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function() {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function shuffleOptions(options, correctIdx, rng) {
+    const indexed = options.map((text, idx) => ({ text, isCorrect: idx === correctIdx }));
+    for (let i = indexed.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+    }
+    return {
+      shuffledOptions: indexed.map(item => item.text),
+      newCorrectIdx: indexed.findIndex(item => item.isCorrect)
+    };
+  }
+
+  function getModuleData(moduleIndex) {
+    const baseTopic = TOPICS[moduleIndex % TOPICS.length];
+    const cycle = Math.floor(moduleIndex / TOPICS.length) + 1;
+    const rng = mulberry32(900000 + moduleIndex * 4999);
+
+    const titleSuffix = cycle > 1 ? ` — Approfondissement ${cycle}` : "";
+    const themeLabel = `${baseTopic.name}${titleSuffix}`;
+
+    const lessonText = cycle === 1
+      ? baseTopic.explanation
+      : `${baseTopic.explanation} (Session ${cycle} : applique ce principe sur une nouvelle vidéo en vérifiant l'effet sur tes spectateurs.)`;
+
+    const qs = baseTopic.questions.map((item, idx) => {
+      const qText = cycle === 1
+        ? item.q
+        : `${item.q} [Cas pratique #${cycle}.${idx + 1}]`;
+      const { shuffledOptions, newCorrectIdx } = shuffleOptions(item.options, item.correct, rng);
+      return {
+        q: qText,
+        options: shuffledOptions,
+        correct: newCorrectIdx,
+        why: baseTopic.explanation
+      };
+    });
+
+    for (let i = qs.length - 1; i > 0; i--) {
+      const j = Math.floor(rng() * (i + 1));
+      [qs[i], qs[j]] = [qs[j], qs[i]];
+    }
+
+    return {
+      themeLabel,
+      lessonTitle: `Leçon ${moduleIndex + 1} : ${themeLabel}`,
+      lessonText,
+      questions: qs
+    };
+  }
+
+  const banScreen = document.getElementById("banScreen");
+  const banReason = document.getElementById("banReason");
+  const rulesScreen = document.getElementById("rulesScreen");
+  const authScreen = document.getElementById("authScreen");
+  const academyScreen = document.getElementById("academyScreen");
+
+  function triggerBan(reason) {
+    localStorage.setItem(BAN_KEY, JSON.stringify({ banned: true, reason, at: Date.now() }));
+    rulesScreen.classList.add("hidden");
+    authScreen.classList.add("hidden");
+    academyScreen.classList.add("hidden");
+    banReason.textContent = reason;
+    banScreen.classList.remove("hidden");
+  }
+
+  const existingBan = JSON.parse(localStorage.getItem(BAN_KEY) || "null");
+  if (existingBan && existingBan.banned) {
+    triggerBan(existingBan.reason || "Condition d'âge non respectée.");
+    return;
+  }
+
+  const rulesList = document.getElementById("rulesList");
+  RULES_18.forEach((r, idx) => {
+    const li = document.createElement("li");
+    li.textContent = `Règle ${idx + 1} : ${r}`;
+    rulesList.appendChild(li);
+  });
+
+  const acceptRulesCheck = document.getElementById("acceptRulesCheck");
+  const btnUnderstandRules = document.getElementById("btnUnderstandRules");
+  acceptRulesCheck.addEventListener("change", () => {
+    btnUnderstandRules.disabled = !acceptRulesCheck.checked;
+  });
+
+  btnUnderstandRules.addEventListener("click", () => {
+    if (!acceptRulesCheck.checked) return;
+    rulesScreen.classList.add("hidden");
+    authScreen.classList.remove("hidden");
+  });
+
+  const pseudoInput = document.getElementById("pseudoInput");
+  const ageInput = document.getElementById("ageInput");
+  const btnStartAcademy = document.getElementById("btnStartAcademy");
+
+  let state = JSON.parse(localStorage.getItem(STATE_KEY) || "null") || {
+    pseudo: "",
+    age: null,
+    moduleIndex: 0,
+    mode: "lesson",
+    qIndex: 0,
+    answers: {}
+  };
+
+  function saveState() {
+    localStorage.setItem(STATE_KEY, JSON.stringify(state));
+  }
+
+  btnStartAcademy.addEventListener("click", () => {
+    const pseudo = pseudoInput.value.trim();
+    const age = parseInt(ageInput.value, 10);
+
+    if (!pseudo) {
+      alert("Merci d'entrer un pseudo.");
+      return;
+    }
+    if (Number.isNaN(age) || age < 1) {
+      alert("Merci d'entrer un âge valide.");
+      return;
+    }
+    if (age < 18) {
+      triggerBan(`Compte "${pseudo}" bloqué : l'âge saisi (${age} ans) est inférieur au minimum requis de 18 ans.`);
+      return;
+    }
+
+    state.pseudo = pseudo;
+    state.age = age;
+    saveState();
+    authScreen.classList.add("hidden");
+    initAcademy();
+  });
+
+  const moduleSelect = document.getElementById("moduleSelect");
+  const academyTitle = document.getElementById("academyTitle");
+  const moduleTheme = document.getElementById("moduleTheme");
+  const userBadge = document.getElementById("userBadge");
+  const scoreBadge = document.getElementById("scoreBadge");
+  const tabLesson = document.getElementById("tabLesson");
+  const tabExercise = document.getElementById("tabExercise");
+  const tabBot = document.getElementById("tabBot");
+  const lessonView = document.getElementById("lessonView");
+  const exerciseView = document.getElementById("exerciseView");
+  const botView = document.getElementById("botView");
+  const lessonHeading = document.getElementById("lessonHeading");
+  const lessonBody = document.getElementById("lessonBody");
+  const speakLessonBtn = document.getElementById("speakLessonBtn");
+  const goToExerciseBtn = document.getElementById("goToExerciseBtn");
+  const backToLessonBtn = document.getElementById("backToLessonBtn");
+  const progressBar = document.getElementById("progressBar");
+  const quizContainer = document.getElementById("quizContainer");
+  const qCounter = document.getElementById("qCounter");
+  const prevModuleBtn = document.getElementById("prevModuleBtn");
+  const nextModuleBtn = document.getElementById("nextModuleBtn");
+  const prevQBtn = document.getElementById("prevQBtn");
+  const nextQBtn = document.getElementById("nextQBtn");
+  const botLog = document.getElementById("botLog");
+  const botForm = document.getElementById("botForm");
+  const botInput = document.getElementById("botInput");
+
+  let currentModule = null;
+
+  for (let i = 0; i < MODULES_COUNT; i++) {
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `Module ${i + 1} — ${getModuleData(i).themeLabel}`;
+    moduleSelect.appendChild(opt);
+  }
+
+  function stopSpeech() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function speakText(text) {
+    if (!("speechSynthesis" in window)) {
+      alert("La lecture vocale n'est pas disponible sur ce navigateur.");
+      return;
+    }
+    stopSpeech();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = "fr-FR";
+    window.speechSynthesis.speak(utter);
+  }
+
+  function loadModule(idx, keepMode = false) {
+    stopSpeech();
+    state.moduleIndex = Math.max(0, Math.min(MODULES_COUNT - 1, idx));
+    state.qIndex = 0;
+    if (!keepMode) state.mode = "lesson";
+    moduleSelect.value = state.moduleIndex;
+    currentModule = getModuleData(state.moduleIndex);
+    saveState();
+    renderView();
+  }
+
+  function updateScoreBadge() {
+    const mKey = `m_${state.moduleIndex}`;
+    const mAns = state.answers[mKey] || {};
+    let good = 0;
+    for (let i = 0; i < QUESTIONS_PER_MODULE; i++) {
+      if (mAns[i] === currentModule.questions[i].correct) good++;
+    }
+    scoreBadge.textContent = `Score module ${state.moduleIndex + 1} : ${good} / ${QUESTIONS_PER_MODULE}`;
+  }
+
+  function renderLesson() {
+    lessonHeading.textContent = currentModule.lessonTitle;
+    lessonBody.textContent = currentModule.lessonText;
+    goToExerciseBtn.textContent = `J'ai compris la leçon ${state.moduleIndex + 1} ➔ Passer aux ${QUESTIONS_PER_MODULE} questions`;
+  }
+
+  function renderExercise() {
+    const qObj = currentModule.questions[state.qIndex];
+    const mKey = `m_${state.moduleIndex}`;
+    if (!state.answers[mKey]) state.answers[mKey] = {};
+    const chosen = state.answers[mKey][state.qIndex];
+
+    const answeredCount = Object.keys(state.answers[mKey]).length;
+    progressBar.style.width = `${Math.round((answeredCount / QUESTIONS_PER_MODULE) * 100)}%`;
+    qCounter.textContent = `Question ${state.qIndex + 1} sur ${QUESTIONS_PER_MODULE}`;
+
+    prevQBtn.disabled = state.qIndex === 0;
+    nextQBtn.disabled = state.qIndex === QUESTIONS_PER_MODULE - 1;
+
+    quizContainer.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "q-box";
+
+    const title = document.createElement("h3");
+    title.textContent = qObj.q;
+    box.appendChild(title);
+
+    qObj.options.forEach((optText, idx) => {
+      const btn = document.createElement("button");
+      btn.className = "opt";
+      btn.textContent = optText;
+
+      if (chosen !== undefined) {
+        if (idx === qObj.correct) btn.classList.add("ok");
+        else if (idx === chosen && chosen !== qObj.correct) btn.classList.add("bad");
+      }
+
+      btn.addEventListener("click", () => {
+        state.answers[mKey][state.qIndex] = idx;
+        saveState();
+        renderView();
+      });
+
+      box.appendChild(btn);
+    });
+
+    if (chosen !== undefined) {
+      const feedback = document.createElement("p");
+      feedback.style.marginTop = "12px";
+      feedback.style.color = "var(--muted)";
+      feedback.textContent = (chosen === qObj.correct ? "Bonne réponse. " : "Réponse incorrecte. ") + qObj.why;
+      box.appendChild(feedback);
+    }
+
+    quizContainer.appendChild(box);
+  }
+
+  function appendBotMessage(text, sender = "bot", linkInfo = null) {
+    const div = document.createElement("div");
+    div.className = `msg ${sender}`;
+
+    const content = document.createElement("div");
+    content.textContent = text;
+    div.appendChild(content);
+
+    if (linkInfo) {
+      const a = document.createElement("a");
+      a.href = linkInfo.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = linkInfo.label || linkInfo.url;
+      div.appendChild(a);
+    }
+
+    if (sender === "bot") {
+      const actions = document.createElement("div");
+      actions.className = "msg-actions";
+
+      const copyBtn = document.createElement("button");
+      copyBtn.type = "button";
+      copyBtn.className = "secondary mini";
+      copyBtn.textContent = "📋 Copier";
+      copyBtn.addEventListener("click", async () => {
+        const textToCopy = linkInfo ? `${text}\n${linkInfo.url}` : text;
+        try {
+          await navigator.clipboard.writeText(textToCopy);
+          copyBtn.textContent = "✅ Copié !";
+          setTimeout(() => { copyBtn.textContent = "📋 Copier"; }, 1500);
+        } catch {
+          alert("Impossible de copier automatiquement sur ce navigateur.");
+        }
+      });
+
+      const readBtn = document.createElement("button");
+      readBtn.type = "button";
+      readBtn.className = "secondary mini";
+      readBtn.textContent = "🔊 Lire";
+      readBtn.addEventListener("click", () => {
+        const textToRead = linkInfo ? `${text} Lien : ${linkInfo.label || linkInfo.url}` : text;
+        speakText(textToRead);
+      });
+
+      actions.appendChild(copyBtn);
+      actions.appendChild(readBtn);
+      div.appendChild(actions);
+    }
+
+    botLog.appendChild(div);
+    botLog.scrollTop = botLog.scrollHeight;
+  }
+
+  function normalizeForMatch(str) {
+    return str
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9\s]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  function findBotAnswer(rawQuery) {
+    const clean = normalizeForMatch(rawQuery);
+
+    if (GENERATION_BLOCK_KEYWORDS.some(pattern => clean.includes(normalizeForMatch(pattern)))) {
+      return {
+        text: ensureMinLength(GENERATION_REFUSAL_TEXT),
+        linkInfo: null
+      };
+    }
+
+    const asksVideo = clean.includes("tuto") || clean.includes("video") || clean.includes("lien");
+    if (asksVideo) {
+      for (const vid of YOUTUBE_VIDEOS) {
+        if (vid.keywords.some(kw => clean.includes(normalizeForMatch(kw)))) {
+          return {
+            text: ensureMinLength(`${vid.summary} 📺✨ (${vid.channel})`),
+            linkInfo: { label: `▶ ${vid.title}`, url: vid.url }
+          };
+        }
+      }
+    }
+
+    for (const entry of BOT_KNOWLEDGE) {
+      if (entry.keywords.some(kw => clean.includes(normalizeForMatch(kw)))) {
+        return {
+          text: ensureMinLength(entry.answer),
+          linkInfo: null
+        };
+      }
+    }
+
+    for (const vid of YOUTUBE_VIDEOS) {
+      if (vid.keywords.some(kw => clean.includes(normalizeForMatch(kw)))) {
+        return {
+          text: ensureMinLength(`${vid.summary} 🎬🔍 (${vid.channel})`),
+          linkInfo: { label: `▶ ${vid.title}`, url: vid.url }
+        };
+      }
+    }
+
+    const fallback =
+      "😔🤖 Désolé, je n'ai pas la réponse à cette question dans ma base actuelle ni dans les vidéos répertoriées ! ❌🔍\n\n" +
+      "💬🎮 Merci de rejoindre le serveur Discord de notre youtubeur qui a créé cette appli si vous avez des questions qui ne sont pas répertoriées ici : 👇✨";
+
+    return {
+      text: ensureMinLength(fallback),
+      linkInfo: { label: `Serveur Discord : ${DISCORD_INVITE_URL}`, url: DISCORD_INVITE_URL }
+    };
+  }
+
+  function renderView() {
+    academyTitle.textContent = `Module ${state.moduleIndex + 1} / ${MODULES_COUNT}`;
+    moduleTheme.textContent = currentModule.themeLabel;
+    userBadge.textContent = `${state.pseudo} (${state.age} ans)`;
+    prevModuleBtn.disabled = state.moduleIndex === 0;
+    nextModuleBtn.disabled = state.moduleIndex === MODULES_COUNT - 1;
+
+    tabLesson.textContent = `1. Leçon ${state.moduleIndex + 1}`;
+    tabExercise.textContent = `2. Exercice ${state.moduleIndex + 1} (${QUESTIONS_PER_MODULE} questions)`;
+    tabBot.textContent = "3. Bot YouTube";
+
+    tabLesson.classList.toggle("active", state.mode === "lesson");
+    tabExercise.classList.toggle("active", state.mode === "exercise");
+    tabBot.classList.toggle("active", state.mode === "bot");
+
+    lessonView.classList.toggle("hidden", state.mode !== "lesson");
+    exerciseView.classList.toggle("hidden", state.mode !== "exercise");
+    botView.classList.toggle("hidden", state.mode !== "bot");
+
+    if (state.mode === "lesson") renderLesson();
+    else if (state.mode === "exercise") renderExercise();
+
+    updateScoreBadge();
+  }
+
+  function initAcademy() {
+    academyScreen.classList.remove("hidden");
+    if (botLog.children.length === 0) {
+      const welcome =
+        "👋🎬 Bienvenue sur le Bot Spécialisé YouTube ! Demande-moi des conseils ou des tutos vidéo (OBS, fond vert / arrière-plan, Shorts, percer sur YouTube, accroche, miniature, rétention, audio, CTR). 💡🔥 Si je n'ai pas la réponse dans mes fiches, je cherche d'abord dans les vidéos YouTube enregistrées avant de te donner le lien Discord ! 🚀✨";
+      appendBotMessage(ensureMinLength(welcome), "bot", null);
+    }
+    loadModule(state.moduleIndex || 0, true);
+  }
+
+  speakLessonBtn.addEventListener("click", () => {
+    speakText(`${currentModule.lessonTitle}. ${currentModule.lessonText}`);
+  });
+
+  goToExerciseBtn.addEventListener("click", () => {
+    stopSpeech();
+    state.mode = "exercise";
+    state.qIndex = 0;
+    saveState();
+    renderView();
+  });
+
+  backToLessonBtn.addEventListener("click", () => {
+    state.mode = "lesson";
+    saveState();
+    renderView();
+  });
+
+  tabLesson.addEventListener("click", () => {
+    state.mode = "lesson";
+    saveState();
+    renderView();
+  });
+
+  tabExercise.addEventListener("click", () => {
+    stopSpeech();
+    state.mode = "exercise";
+    saveState();
+    renderView();
+  });
+
+  tabBot.addEventListener("click", () => {
+    stopSpeech();
+    state.mode = "bot";
+    saveState();
+    renderView();
+  });
+
+  botForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const question = botInput.value.trim();
+    if (!question) return;
+    appendBotMessage(question, "user", null);
+    const reply = findBotAnswer(question);
+    appendBotMessage(reply.text, "bot", reply.linkInfo);
+    botInput.value = "";
+  });
+
+  moduleSelect.addEventListener("change", (e) => loadModule(parseInt(e.target.value, 10)));
+  prevModuleBtn.addEventListener("click", () => loadModule(state.moduleIndex - 1));
+  nextModuleBtn.addEventListener("click", () => loadModule(state.moduleIndex + 1));
+
+  prevQBtn.addEventListener("click", () => {
+    if (state.qIndex > 0) {
+      state.qIndex--;
+      saveState();
+      renderView();
+    }
+  });
+  nextQBtn.addEventListener("click", () => {
+    if (state.qIndex < QUESTIONS_PER_MODULE - 1) {
+      state.qIndex++;
+      saveState();
+      renderView();
+    }
+  });
+
+  if (state.pseudo && state.age >= 18) {
+    rulesScreen.classList.add("hidden");
+    initAcademy();
+  }
+})();
+</script>
+</body>
+</html>
